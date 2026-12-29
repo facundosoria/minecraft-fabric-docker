@@ -31,6 +31,7 @@ services:
       MEMORY: ${HEAP:-3G}
       USE_AIKAR_FLAGS: "true"
       ONLINE_MODE: "false" # entran cuentas pagas y no pagas
+      ENFORCE_SECURE_PROFILE: "false" # necesario para que entren cuentas no pagas (EasyAuth)
       ENABLE_WHITELIST: ${WHITELIST_ON:-false}
       ENFORCE_WHITELIST: ${WHITELIST_ON:-false}
       WHITELIST: ${WHITELIST:-}
