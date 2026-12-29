@@ -1,0 +1,22 @@
+PACK PARA JUGAR EN UNA PC CON POCOS RECURSOS
+
+AL ENTRAR AL SERVER
+La primera vez: /register TUCLAVE TUCLAVE
+Las siguientes:  /login TUCLAVE
+Usa una clave que no uses en ningun otro lado.
+
+1. Instala Prism Launcher: https://prismlauncher.org  (y entra con tu cuenta)
+2. "Anadir instancia" > "Importar" > elegi  pc-humilde-26.4.1.mrpack
+3. En la instancia: Editar > Configuracion > Java > Memoria maxima: 2048 MB
+4. Cerra el navegador y lo demas. Abri el juego, crea un mundo y camina 10 minutos.
+   Los FPS se ven con F3.
+
+QUE PACK USAR (proba en este orden)
+ a) pc-humilde-26.4.1   Es la version del server: ves todo bien.
+ b) pc-humilde-1.21.11  Un poco mas liviana. Casi todo se ve igual.
+ c) pc-humilde-1.20.1   Ultimo recurso: algunos bloques y mobs nuevos se ven como otros.
+Para b) y c) no hace falta hacer nada: el server ya trae la compatibilidad.
+
+Si va a menos de 25 FPS: baja la distancia de renderizado a 3 o 2, y proba el siguiente pack.
+Si la 26.4.1 no abre o se ve mal: Opciones > Graficos > API de graficos > preferir OpenGL.
+Los packs ya traen: 4 chunks, 854x480, 30 FPS, sin nubes ni sombras y particulas al minimo.

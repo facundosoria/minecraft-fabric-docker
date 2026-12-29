@@ -1,0 +1,37 @@
+# Pack "calidad de vida" opcional. Solo server: los jugadores no instalan nada.
+# Uso: docker compose -f compose.yaml -f compose.mods.yaml up -d
+# NO agregar por ahora en 26.4.1 mods de estructuras (Structory, Nullscape, Moog's): fallas intermitentes al generar mapa.
+# True Ending tampoco: falla al cargar.
+services:
+  mc:
+    environment:
+      MODRINTH_DOWNLOAD_DEPENDENCIES: required
+      MODRINTH_PROJECTS: |
+        fabric-api
+        lithium
+        ferrite-core
+        spark?
+        chunky
+        easyauth
+        viafabric:alpha
+        viaversion:beta
+        viabackwards:beta
+        rightclickharvest
+        tree-harvester
+        double-doors
+        netherportalfix
+        universal-graves
+        healing-campfire
+        dragon-drops-elytra
+        just-mob-heads
+        styled-chat
+        dragon-egg-respawns
+        the-ice-warrior:beta
+        datapack:ride-dragon
+      # mob_griefing apagado: si no, los dragones montables rompen construcciones.
+      # Tambien evita que los creepers rompan bloques; a cambio, los aldeanos no cosechan y las ovejas no recuperan la lana.
+      # El libro para invocar dragones lo entrega un admin:
+      #   /execute as JUGADOR at JUGADOR run function ridedragon:give_book
+      RCON_CMDS_STARTUP: |-
+        gamerule mob_griefing false
+        data modify storage ridedragon:settings rd_admin.can_summon set value "Enabled"

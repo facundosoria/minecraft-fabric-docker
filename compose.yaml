@@ -1,0 +1,75 @@
+name: minecraft
+
+services:
+  mc:
+    image: itzg/minecraft-server:2026.12.1-java25
+    container_name: minecraft
+    restart: unless-stopped
+    stop_grace_period: 90s
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${MC_PORT:-25565}:25565/tcp"
+      # RCON (25575) no se publica: solo se usa dentro de la red de Docker.
+    environment:
+      EULA: "TRUE" # https://aka.ms/MinecraftEULA
+      TZ: America/Argentina/Buenos_Aires
+      TYPE: FABRIC
+      VERSION: ${MC_VERSION:-26.4.1}
+      # Solo mods de servidor: los jugadores no instalan nada.
+      # easyauth: login con /register y /login (obligatorio con ONLINE_MODE false).
+      # via*: permiten entrar con versiones anteriores.
+      MODRINTH_PROJECTS: |
+        fabric-api
+        lithium
+        ferrite-core
+        spark?
+        chunky
+        easyauth
+        viafabric:alpha
+        viaversion:beta
+        viabackwards:beta
+      MODRINTH_ALLOWED_VERSION_TYPE: release
+      MEMORY: ${HEAP:-3G}
+      USE_AIKAR_FLAGS: "true"
+      ONLINE_MODE: "false" # entran cuentas pagas y no pagas
+      ENABLE_WHITELIST: ${WHITELIST_ON:-false}
+      ENFORCE_WHITELIST: ${WHITELIST_ON:-false}
+      WHITELIST: ${WHITELIST:-}
+      OPS: ${OPS:-}
+      EXISTING_WHITELIST_FILE: MERGE
+      EXISTING_OPS_FILE: MERGE
+      MOTD: ${MOTD:-Server de Minecraft}
+      SEED: ${SEED:-} # solo se usa al crear un mundo nuevo
+      DIFFICULTY: ${DIFFICULTY:-normal}
+      MAX_PLAYERS: ${MAX_PLAYERS:-10}
+      VIEW_DISTANCE: ${VIEW_DISTANCE:-10}
+      SIMULATION_DISTANCE: ${SIMULATION_DISTANCE:-6}
+      RCON_PASSWORD: ${RCON_PASSWORD:?falta RCON_PASSWORD en .env}
+    volumes:
+      - mc-data:/data
+    mem_limit: ${MEM_LIMIT:-5g}
+    cpus: ${CPUS:-3}
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+  backup:
+    image: itzg/mc-backup:latest
+    container_name: minecraft-backup
+    restart: unless-stopped
+    depends_on:
+      mc:
+        condition: service_healthy
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+      RCON_HOST: mc
+      RCON_PASSWORD: ${RCON_PASSWORD:?falta RCON_PASSWORD en .env}
+      INITIAL_DELAY: 2m
+      BACKUP_INTERVAL: 6h
+      PRUNE_BACKUPS_DAYS: 7
+      PAUSE_IF_NO_PLAYERS: "true"
+    volumes:
+      - mc-data:/data:ro
+      - ./backups:/backups
+
+volumes:
+  mc-data:
